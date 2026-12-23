@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://btssq41r6id3n"]
+
+[ext_resource type="Texture2D" uid="uid://cq7paxt1okxup" path="res://assets/Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Destroyed/1.png" id="1_3j1wm"]
+[ext_resource type="Script" uid="uid://ckk683si074mo" path="res://scripts/cannon_enemy.gd" id="1_rem8w"]
+[ext_resource type="Texture2D" uid="uid://pe10cajpvc6i" path="res://assets/Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Destroyed/2.png" id="2_rem8w"]
+[ext_resource type="Texture2D" uid="uid://c8eubool30gsg" path="res://assets/Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Destroyed/3.png" id="3_mpvdc"]
+[ext_resource type="Texture2D" uid="uid://bxmhxlr5ey3as" path="res://assets/Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Destroyed/4.png" id="4_6qn1q"]
+[ext_resource type="Texture2D" uid="uid://bywlray23wylw" path="res://assets/Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Fire/1.png" id="5_avxd0"]
+[ext_resource type="Texture2D" uid="uid://l48o2dk0iyi7" path="res://assets/Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Fire/2.png" id="6_0qyh8"]
+[ext_resource type="Texture2D" uid="uid://dobwdncyis4w5" path="res://assets/Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Fire/3.png" id="7_t5hyy"]
+[ext_resource type="Texture2D" uid="uid://cghvr4144u7h" path="res://assets/Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Fire/4.png" id="8_uhh34"]
+[ext_resource type="Texture2D" uid="uid://bb6liembpsa5s" path="res://assets/Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Fire/5.png" id="9_e6nfh"]
+[ext_resource type="Texture2D" uid="uid://dqt2lt1iaapnm" path="res://assets/Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Fire/6.png" id="10_holho"]
+[ext_resource type="Texture2D" uid="uid://b717u5xqvgaq4" path="res://assets/Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Hit/1.png" id="11_3o4qb"]
+[ext_resource type="Texture2D" uid="uid://0mh766v3j11" path="res://assets/Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Hit/2.png" id="12_bhf7c"]
+[ext_resource type="Texture2D" uid="uid://bjb18qp4lqahd" path="res://assets/Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Hit/3.png" id="13_2x4ih"]
+[ext_resource type="Texture2D" uid="uid://ceobb0ig14j1w" path="res://assets/Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Hit/4.png" id="14_cgr6j"]
+[ext_resource type="Texture2D" uid="uid://c4y22rmsjhw0h" path="res://assets/Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Idle/1.png" id="15_5yrsv"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_spqoq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_3j1wm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_rem8w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_mpvdc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6qn1q")
+}],
+"loop": 0,
+"name": &"destroyed",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_avxd0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_0qyh8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_t5hyy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_uhh34")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_e6nfh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_holho")
+}],
+"loop": 0,
+"name": &"fire_bullet",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_3o4qb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_bhf7c")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_2x4ih")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_cgr6j")
+}],
+"loop": 0,
+"name": &"hit",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("15_5yrsv")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_7iy4k"]
+radius = 11.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_as5w1"]
+radius = 240.8319
+
+[node name="CannonEnemy" type="CharacterBody2D" unique_id=1953309061]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_rem8w")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=275794459]
+sprite_frames = SubResource("SpriteFrames_spqoq")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=41644068]
+position = Vector2(-1, 2)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_7iy4k")
+
+[node name="DetectionZone" type="Area2D" parent="." unique_id=529080844]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionZone" unique_id=486192006]
+shape = SubResource("CircleShape2D_as5w1")
+
+[node name="ShootTimer" type="Timer" parent="." unique_id=1878191102]
+
+[node name="BulletSpawnPoint" type="Marker2D" parent="." unique_id=1082284035]
+position = Vector2(-14, 0)

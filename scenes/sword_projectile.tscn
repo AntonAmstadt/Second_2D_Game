@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://by7goe84vsxey"]
+
+[ext_resource type="Texture2D" uid="uid://dyrwbfte0mo6t" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Sword/22-Sword Spinning/Sword Spinning 01.png" id="1_eu0kt"]
+[ext_resource type="Script" uid="uid://ck3rhtf3hinkg" path="res://scripts/sword_projectile.gd" id="1_un5tg"]
+[ext_resource type="Texture2D" uid="uid://clcfk11tvqlq6" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Sword/22-Sword Spinning/Sword Spinning 02.png" id="2_un5tg"]
+[ext_resource type="Texture2D" uid="uid://c661ddds80s5w" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Sword/22-Sword Spinning/Sword Spinning 03.png" id="3_50iby"]
+[ext_resource type="Texture2D" uid="uid://cfgnofqqdm3gx" path="res://assets/Treasure Hunters/Captain Clown Nose/Sprites/Captain Clown Nose/Sword/22-Sword Spinning/Sword Spinning 04.png" id="4_f6mnm"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_spqoq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_eu0kt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_un5tg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_50iby")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_f6mnm")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t7aom"]
+
+[node name="SwordProjectile" type="Area2D" unique_id=233015713]
+collision_layer = 8
+collision_mask = 5
+script = ExtResource("1_un5tg")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1514754249]
+sprite_frames = SubResource("SpriteFrames_spqoq")
+autoplay = "default"
+frame = 1
+frame_progress = 0.10612618
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=823218956]
+shape = SubResource("CircleShape2D_t7aom")

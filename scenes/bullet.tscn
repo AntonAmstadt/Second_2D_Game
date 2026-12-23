@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://4itmgixag05k"]
+
+[ext_resource type="Texture2D" uid="uid://cnwmhfy3j71cl" path="res://assets/Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Ball Explosion/1.png" id="1_1cfmv"]
+[ext_resource type="Script" uid="uid://dvcsi6crejyvt" path="res://scripts/bullet.gd" id="1_k76ql"]
+[ext_resource type="Texture2D" uid="uid://cjvuuuerb0304" path="res://assets/Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Ball Explosion/2.png" id="2_k76ql"]
+[ext_resource type="Texture2D" uid="uid://lxjji1dvnpmj" path="res://assets/Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Ball Explosion/3.png" id="3_in4mv"]
+[ext_resource type="Texture2D" uid="uid://ccbwwr38chn8c" path="res://assets/Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Ball Explosion/4.png" id="4_s437g"]
+[ext_resource type="Texture2D" uid="uid://c6cq0bvygb41x" path="res://assets/Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Ball Explosion/5.png" id="5_iqq7w"]
+[ext_resource type="Texture2D" uid="uid://dcp6clkcea0p5" path="res://assets/Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Ball Explosion/6.png" id="6_6umxm"]
+[ext_resource type="Texture2D" uid="uid://cnj3grsirxn2h" path="res://assets/Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Ball Explosion/7.png" id="7_0apvr"]
+[ext_resource type="Texture2D" uid="uid://c7t81xpu7jspg" path="res://assets/Treasure Hunters/Shooter Traps/Sprites/Cannon/Cannon Ball Idle/1.png" id="8_ba0j3"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_spqoq"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_1cfmv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_k76ql")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_in4mv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_s437g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_iqq7w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_6umxm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_0apvr")
+}],
+"loop": 0,
+"name": &"explosion",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_ba0j3")
+}],
+"loop": 0,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_t7aom"]
+radius = 7.0
+
+[node name="Bullet" type="Area2D" unique_id=1051790375]
+collision_layer = 16
+collision_mask = 3
+script = ExtResource("1_k76ql")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1442779282]
+sprite_frames = SubResource("SpriteFrames_spqoq")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1181256085]
+shape = SubResource("CircleShape2D_t7aom")
